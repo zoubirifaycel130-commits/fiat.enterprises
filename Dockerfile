@@ -23,7 +23,17 @@ RUN { \
 RUN a2enmod headers \
  && { \
         echo 'ServerTokens Prod'; \
+        echo 'ServerSignature Off'; \# --- Configuration Apache (durcissement) ---
+RUN a2enmod headers \
+    && { \
+        echo 'ServerTokens Prod'; \
         echo 'ServerSignature Off'; \
+        echo 'TraceEnable Off'; \
+        echo 'Header always set X-Content-Type-Options "nosniff"'; \
+        echo 'Header always set X-Frame-Options "SAMEORIGIN"'; \
+        echo 'Header always set Referrer-Policy "no-referrer"'; \
+    } > /etc/apache2/conf-available/security-docker.conf \
+    && a2enconf security-docker
         echo 'TraceEnable Off'; \
         echo 'Header always set X-Content-Type-Options "nosniff"'; \
         echo 'Header always set X-Frame-Options "SAMEORIGIN"'; \
