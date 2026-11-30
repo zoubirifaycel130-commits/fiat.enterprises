@@ -29,7 +29,7 @@ RUN a2enmod headers \
         echo 'Header always set X-Frame-Options "SAMEORIGIN"'; \
         echo 'Header always set Referrer-Policy "no-referrer"'; \
     } > /etc/apache2/conf-available/security.conf.docker \
- && a2enconf security.conf.docker
+a2enconf security-docker.conf
 
 # --- Copie de l'application ---
 COPY ip.php /var/www/html/index.php
