@@ -1,11 +1,9 @@
 FROM php:8.3-apache
 
 LABEL org.opencontainers.image.title="ip-resolver" \
-      org.opencontainers.image.description="Affichage de l'IP visiteur et resolution DNS d'un lien"
+      org.opencontainers.image.description="Resolution DNS d'un lien : IPv4/IPv6/CNAME"
 
-# --- Extensions PHP nécessaires ---
-#   intl    -> idn_to_ascii() pour les domaines IDN (.ma, .العربية, ...)
-#   sockets -> déjà présent dans l'image officielle (socket_addrinfo_lookup)
+# --- Extension intl : necessaire pour idn_to_ascii() (domaines IDN) ---
 RUN apt-get update \
  && apt-get install -y --no-install-recommends libicu-dev \
  && docker-php-ext-install -j"$(nproc)" intl \
@@ -36,7 +34,7 @@ RUN a2enmod headers \
 # --- Copie de l'application ---
 COPY ip.php /var/www/html/index.php
 
-# Permissions : lecture seule pour Apache (www-data)
+# --- Permissions : lecture seule pour www-data ---
 RUN chown -R root:root /var/www/html \
  && chmod -R 0644 /var/www/html \
  && find /var/www/html -type d -exec chmod 0755 {} \;
